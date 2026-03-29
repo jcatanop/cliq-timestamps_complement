@@ -12,7 +12,7 @@ function dateConverter(UNIX_timestamp) {
 var dateStart = dateConverter(today - (86400000 * 7));
 var dateEnd = dateConverter(today - 86400000);
 
-var Text = "UID,NAME,DATE,CHECKIN,CHECKOUT,INTERVAL \n";
+var Text = "UID,NAME,DATE,CHECKIN,CHECKOUT,INTERVAL\n";
 var sts = 0;
 const date = new Date().toJSON().slice(0, 10);
 const fileName = String(date) + "_cliq_snapshot.csv";
