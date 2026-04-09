@@ -9,8 +9,32 @@ function dateConverter(UNIX_timestamp) {
   return time;
 }
 
-var dateStart = dateConverter(today - (86400000 * 7));
-var dateEnd = dateConverter(today - 86400000);
+function getDayOfWeek(UNIX_timestamp) {
+  var a = new Date(UNIX_timestamp);
+  var day = a.getDay();
+  var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  return days[day];
+}
+
+function getLastMonday(UNIX_timestamp) {
+  const today = new Date(UNIX_timestamp);
+  const dayOfWeek = today.getDay();
+  const daysSinceLastMonday = (dayOfWeek + 6) % 7;
+  const lastMonday = new Date(today);
+  lastMonday.setDate(today.getDate() - daysSinceLastMonday);
+  return lastMonday;
+}
+
+const currentDayOfWeek = getDayOfWeek(today);
+
+if (currentDayOfWeek != 'Monday') {
+  var dateStart = dateConverter(getLastMonday(today));
+  var dateEnd = dateConverter(today);
+} else {
+  var dateStart = dateConverter(today - (86400000 * 7));
+  var dateEnd = dateConverter(today - 86400000);
+}
+
 
 var Text = "UID,NAME,DATE,CHECKIN,CHECKOUT,INTERVAL\n";
 var sts = 0;
